@@ -2,22 +2,21 @@ import axios from "axios";
 
 const authAxios = axios.create();
 
-console.log("============== AUTH AXIOS ================")
-
 // Request interceptor to attach JWT token
 authAxios.interceptors.request.use(
   (config) => {
     if (typeof window !== "undefined") {
       const token = localStorage.getItem("token");
-
-      console.log("[Auth Debug]", {
-        url: config.url,
-        hasToken: Boolean(token)
-      })
-      
       if (token) {
+        const cleanToken = token.startsWith("Bearer ")
+          ? token.slice(7).trim()
+          : token.trim();
         config.headers = config.headers || {};
-        config.headers["Authorization"] = `Bearer ${token}`;
+        if (typeof config.headers.set === "function") {
+          config.headers.set("Authorization", cleanToken);
+        } else {
+          config.headers["Authorization"] = cleanToken;
+        }
       }
     }
     return config;
@@ -25,27 +24,16 @@ authAxios.interceptors.request.use(
   (error) => Promise.reject(error)
 );
 
-// Response interceptor to handle auth expiration
+// Response interceptor — only logs errors, does NOT handle 401 redirects.
+// AuthContext is the single source of truth for auth state management.
 authAxios.interceptors.response.use(
   (response) => response,
   (error) => {
-    console.warn("[Auth Response Error]", {
-      url: error.config?.url,
-      status: error.response?.status,
-      message: error.response?.data?.message ?? error.response?.data?.error,
-    });
-
-    if (error.response?.status === 401 && typeof window !== "undefined") {
-      localStorage.removeItem("token");
-      const currentPath = window.location.pathname;
-      const isPublicPath =
-        currentPath === "/" ||
-        currentPath.startsWith("/login") ||
-        currentPath.startsWith("/signup");
-
-      if (!isPublicPath) {
-        window.location.href = `/login?redirect=${encodeURIComponent(currentPath)}`;
-      }
+    if (error.response?.status === 401) {
+      console.warn("[authAxios] 401 received:", {
+        url: error.config?.url,
+        message: error.response?.data?.message ?? error.response?.data?.error,
+      });
     }
     return Promise.reject(error);
   }

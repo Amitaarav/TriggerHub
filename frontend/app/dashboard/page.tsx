@@ -60,44 +60,46 @@ export default function DashboardPage() {
   const [error, setError] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
-  // Route protection
-  useEffect(() => {
-    if (!authLoading) {
-      const stored =
-        typeof window !== "undefined" ? localStorage.getItem("token") : null;
-      if (!token && !stored) {
-        router.push("/login?redirect=/dashboard");
-      }
-    }
-  }, [authLoading, token, router]);
-
-  const fetchZaps = useCallback(() => {
-    const activeToken =
-      token || (typeof window !== "undefined" ? localStorage.getItem("token") : null);
-    if (!activeToken) return;
+  const fetchZaps = useCallback(async () => {
     setLoading(true);
     setError(null);
+    try {
+      const response = await authAxios.get(`${BACKEND_URL}/api/v1/zap`);
+      const data = response.data;
+      let loadedZaps: ZapItem[] = [];
+      if (Array.isArray(data?.zaps)) {
+        loadedZaps = data.zaps;
+      } else if (data?.zap) {
+        loadedZaps = Array.isArray(data.zap) ? data.zap : [data.zap];
+      } else if (Array.isArray(data)) {
+        loadedZaps = data;
+      }
+      setZaps(loadedZaps.filter(Boolean));
+    } catch (err: any) {
+      console.error("Failed to fetch zaps:", err);
+      setError(
+        err.response?.data?.message || "Failed to load workflows. Please try again."
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
 
-    authAxios
-      .get(`${BACKEND_URL}/api/v1/zap`)
-      .then((res) => {
-        setZaps(res.data.zaps || []);
-        setLoading(false);
-      })
-      .catch((err) => {
-        setError(
-          err.response?.data?.message ||
-            err.response?.data ||
-            "Failed to load workflows. Please try again."
-        );
-        showError("Could not load workflows", err);
-        setLoading(false);
-      });
-  }, [token]);
-
+  // Route protection + data fetching — only after auth resolves
   useEffect(() => {
+    if (authLoading) return; // Wait for auth to finish loading
+
+    const activeToken =
+      token || (typeof window !== "undefined" ? localStorage.getItem("token") : null);
+
+    if (!activeToken) {
+      router.push("/login?redirect=/dashboard");
+      return;
+    }
+
+    // Auth is resolved and we have a token — safe to fetch
     fetchZaps();
-  }, [fetchZaps]);
+  }, [authLoading, token, router, fetchZaps]);
 
   // Filter zaps by query
   const filteredZaps = useMemo(() => {

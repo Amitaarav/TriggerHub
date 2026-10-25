@@ -74,9 +74,8 @@ router.post("/signin",async(req,res)=>{
         { expiresIn: "1h" }
     );
 
-    console.log("Token: ", token);
-    //
-    res.status(200).json({ token, userExists });
+    const { password: _, ...safeUser } = userExists;
+    res.status(200).json({ token, userExists: safeUser });
 })
 
 router.get("/", (req, res, next) => {

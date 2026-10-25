@@ -64,7 +64,8 @@ router.post("/signin", (req, res) => __awaiter(void 0, void 0, void 0, function*
         return;
     }
     const token = jsonwebtoken_1.default.sign({ id: userExists.id }, config_1.JWT_PASSWORD, { expiresIn: "1h" });
-    res.status(200).json({ token });
+    const { password: _, ...safeUser } = userExists;
+    res.status(200).json({ token, userExists: safeUser });
 }));
 router.get("/", middleware_1.authMiddleware, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     //@ts-ignore

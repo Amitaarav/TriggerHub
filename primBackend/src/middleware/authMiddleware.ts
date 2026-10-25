@@ -26,14 +26,16 @@ export function authMiddleware(
   
   const authHeader = req.headers.authorization;
 
-  if (!authHeader?.startsWith("Bearer ")) {
+  if (!authHeader) {
     res.status(401).json({
       message: "Authentication required",
     });
     return;
   }
 
-  const token = authHeader.slice("Bearer ".length).trim();
+  const token = authHeader.startsWith("Bearer ")
+    ? authHeader.slice("Bearer ".length).trim()
+    : authHeader.trim();
 
   if (!token) {
     res.status(401).json({

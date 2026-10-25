@@ -2,6 +2,8 @@
 
 TriggerHub is a production-grade automation platform (inspired by Zapier) designed to handle complex, event-driven workflows at scale. It leverages a modern microservices architecture, implementing industry-standard patterns like the **Transactional Outbox Pattern** to ensure data consistency and high reliability.
 
+> 📖 **Architecture & Expansion Blueprint:** See [PLAN.md](file:///c:/Users/USER/Desktop/100xBootcamp/100xDevs/Projects/TriggerHub/TriggerHub/PLAN.md) for the 6-phase engineering roadmap for new triggers (GitHub, RSS, Crypto) and actions (Telegram, Discord, Slack, ntfy).
+
 ---
 
 ## 📝 Project Overview

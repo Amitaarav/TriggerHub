@@ -14,6 +14,7 @@ async function main() {
     const producer = kafka.producer({
         createPartitioner: Partitioners.LegacyPartitioner
     });
+    
     await producer.connect();
 
     console.log("Kafka Producer connected. Starting Outbox Poller...");
@@ -27,8 +28,8 @@ async function main() {
                 orderBy: { createdAt: 'asc' } // Process in order
             });
 
+            // If no events, wait briefly to avoid hammering the DB
             if (pendingRows.length === 0) {
-                // If no events, wait briefly to avoid hammering the DB
                 await new Promise(resolve => setTimeout(resolve, 500));
                 continue;
             }

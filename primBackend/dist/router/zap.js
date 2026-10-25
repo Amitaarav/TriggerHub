@@ -63,7 +63,7 @@ router.post("/", middleware_1.authMiddleware, (req, res) => __awaiter(void 0, vo
 router.get("/", middleware_1.authMiddleware, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     //@ts-ignore
     const id = req.id;
-    const zap = yield db_1.prismaClient.zap.findFirst({
+    const zaps = yield db_1.prismaClient.zap.findMany({
         where: {
             userId: id
         },
@@ -80,8 +80,7 @@ router.get("/", middleware_1.authMiddleware, (req, res) => __awaiter(void 0, voi
             }
         }
     });
-    console.log("zap created");
-    res.json({ zap });
+    res.json({ zaps, zap: zaps[0] || null });
 }));
 router.get("/:zapId", middleware_1.authMiddleware, (req, res) => __awaiter(void 0, void 0, void 0, function* () {
     console.log("get a zap");

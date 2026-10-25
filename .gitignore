@@ -8,6 +8,10 @@ secrets/*.txt
 
 # ─── Dependencies ─────────────────
 node_modules/
+.impeccable
+.github\agents
+.github\hooks
+.github\skills
 
 # ─── Build artifacts ──────────────
 dist/
@@ -21,3 +25,6 @@ build/
 *.swo
 Thumbs.db
 .DS_Store
+
+BUG.md
+PLAN.md

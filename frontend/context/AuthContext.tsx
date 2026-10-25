@@ -28,15 +28,19 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
 
   const fetchUserProfile = useCallback(async (authToken: string) => {
     try {
+      const cleanToken = authToken.startsWith("Bearer ")
+        ? authToken.slice(7).trim()
+        : authToken.trim();
+
       const response = await authAxios.get(`${BACKEND_URL}/api/v1/user`, {
         headers: {
-          Authorization: `Bearer ${authToken}`,
+          Authorization: cleanToken,
         },
       });
 
-      console.log("Auth Response: ", authToken, response);
+      console.log("Auth Response: ", cleanToken, response);
 
-      if (localStorage.getItem("token") !== authToken) return;
+      if (localStorage.getItem("token") !== cleanToken && localStorage.getItem("token") !== authToken) return;
 
       if (response.data?.user) {
         const { id, name, email } = response.data.user;
@@ -48,9 +52,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       }
     } catch (error: any) {
       // Only remove token if the server explicitly tells us the token is invalid or expired
+      const currentToken = localStorage.getItem("token");
+      const isCurrent = currentToken === authToken || currentToken === authToken.replace(/^Bearer\s+/, "");
       if (
-        localStorage.getItem("token") === authToken &&
-        error?.response?.status === 401
+        isCurrent &&
+        (error?.response?.status === 401 || error?.response?.status === 403)
       ) {
         localStorage.removeItem("token");
         localStorage.removeItem("user");
@@ -99,8 +105,11 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   }, [fetchUserProfile]);
 
   const login = (newToken: string, userData?: Partial<User>) => {
-    localStorage.setItem("token", newToken);
-    setToken(newToken);
+    const cleanToken = newToken.startsWith("Bearer ")
+      ? newToken.slice(7).trim()
+      : newToken.trim();
+    localStorage.setItem("token", cleanToken);
+    setToken(cleanToken);
     if (userData && userData.name && userData.email && userData.id) {
       const u = {
         id: userData.id,
@@ -112,7 +121,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
         localStorage.setItem("user", JSON.stringify(u));
       } catch (e) {}
     } else {
-      fetchUserProfile(newToken);
+      fetchUserProfile(cleanToken);
     }
   };
 

@@ -17,6 +17,7 @@ const kafka = new Kafka({
 const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL });
 const prismaClient = new PrismaClient({ adapter });
 
+
 async function main(){
 
     // create a consumer

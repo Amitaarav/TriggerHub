@@ -34,8 +34,8 @@ function main() {
                     take: 10, // Batch size
                     orderBy: { createdAt: 'asc' } // Process in order
                 });
+                // If no events, wait briefly to avoid hammering the DB
                 if (pendingRows.length === 0) {
-                    // If no events, wait briefly to avoid hammering the DB
                     yield new Promise(resolve => setTimeout(resolve, 500));
                     continue;
                 }

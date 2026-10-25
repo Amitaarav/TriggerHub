@@ -21,7 +21,7 @@ export const TriggerNode = memo(({ data }: NodeProps) => {
   return (
     <div
       onClick={onConfigure}
-      className={`group relative min-w-[280px] max-w-[320px] rounded-2xl bg-white p-4 shadow-md transition-all duration-200 hover:shadow-xl cursor-pointer border-2 ${
+      className={`group relative min-w-[280px] max-w-[320px] rounded-2xl bg-white p-2 shadow-md transition-all duration-200 hover:shadow-xl cursor-pointer border-2 ${
         isConfigured
           ? "border-orange-500/80 hover:border-orange-600"
           : "border-dashed border-amber-400 hover:border-amber-500 bg-amber-50/20"

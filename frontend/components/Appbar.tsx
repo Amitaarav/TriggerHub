@@ -140,7 +140,7 @@ export const Appbar = () => {
                       {getInitials()}
                     </div>
                     <span className="text-white font-medium text-sm pr-1 hidden lg:inline max-w-[120px] truncate">
-                      {user?.name || "Account"}
+                      {user?.name || (user?.email ? user.email.split("@")[0] : "Account")}
                     </span>
                     <ChevronDown
                       className={`h-4 w-4 text-white transition-transform ${

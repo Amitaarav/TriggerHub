@@ -1,21 +1,27 @@
 // This is your Prisma schema file,
 // learn more about it in the docs: https://pris.ly/d/prisma-schema
 
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
   provider = "postgresql"
+  url      = env("DATABASE_URL")
 }
 
-enum ActionExecutionStatus {
+enum ExecutionStatus {
   PENDING
   RUNNING
   SUCCESS
+  FAILED
+  RETRYING
+}
+
+enum RunStatus {
+  TRIGGERED
+  IN_PROGRESS
+  COMPLETED
   FAILED
 }
 
@@ -31,11 +37,11 @@ model Zap {
   id        String   @id @default(uuid())
   triggerId String
   userId    Int
-  trigger   Trigger? //A relation field, allowing each Zap to optionally be linked to a single Trigger ---- 
-  // trigger relation establishes a connection to the Trigger model.
+  trigger   Trigger?
   actions   Action[]
-  zapRuns   ZapRun[] //since every zap will have multiple zap executions
+  zapRuns   ZapRun[]
   user      User     @relation(fields: [userId], references: [id])
+  createdAt DateTime @default(now())
 }
 
 model Trigger {
@@ -48,13 +54,14 @@ model Trigger {
 }
 
 model Action {
-  id           String           @id @default(uuid())
+  id           String            @id @default(uuid())
   zapId        String
   actionId     String
-  type         AvailableActions @relation(fields: [actionId], references: [id])
-  zap          Zap              @relation(fields: [zapId], references: [id])
-  sortingOrder Int              @default(0)
+  type         AvailableActions  @relation(fields: [actionId], references: [id])
+  zap          Zap               @relation(fields: [zapId], references: [id])
+  sortingOrder Int               @default(0)
   metadata     Json
+  executions   ActionExecution[]
 }
 
 model AvailableActions {
@@ -72,11 +79,16 @@ model AvailableTriggers {
 }
 
 model ZapRun {
-  id           String        @id @default(uuid())
-  zapId        String
-  metadata     Json
-  zap          Zap           @relation(fields: [zapId], references: [id])
-  zapRunOutbox ZapRunOutbox?
+  id             String            @id @default(uuid())
+  zapId          String
+  idempotencyKey String?           @unique
+  status         RunStatus         @default(TRIGGERED)
+  metadata       Json
+  zap            Zap               @relation(fields: [zapId], references: [id])
+  zapRunOutbox   ZapRunOutbox?
+  executions     ActionExecution[]
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
 }
 
 model ZapRunOutbox {
@@ -88,14 +100,32 @@ model ZapRunOutbox {
 }
 
 model ActionExecution {
-  id        String                @id @default(uuid())
-  zapRunId  String
-  stage     Int
-  status    ActionExecutionStatus @default(PENDING)
-  attempts  Int                   @default(0)
-  createdAt DateTime              @default(now())
-  updatedAt DateTime              @updatedAt
-  lockedAt  DateTime? // leases
+  id              String          @id @default(uuid())
+  zapRunId        String
+  actionId        String?
+  stage           Int
+  status          ExecutionStatus @default(PENDING)
+  attemptCount    Int             @default(0)
+  maxAttempts     Int             @default(3)
+  error           String?         @db.Text
+  responsePayload Json?
+  startedAt       DateTime?
+  completedAt     DateTime?
+  createdAt       DateTime        @default(now())
+  updatedAt       DateTime        @updatedAt
+  lockedAt        DateTime?
 
-  @@unique([zapRunId, stage]) // for a given workflow run, a given action should execute once.
+  zapRun ZapRun  @relation(fields: [zapRunId], references: [id], onDelete: Cascade)
+  action Action? @relation(fields: [actionId], references: [id])
+
+  @@unique([zapRunId, stage])
+  @@index([status, createdAt])
+}
+
+model TriggerCheckpoint {
+  id             String   @id @default(uuid())
+  triggerId      String   @unique
+  lastCheckpoint String
+  lastCheckedAt  DateTime @default(now())
+  updatedAt      DateTime @updatedAt
 }

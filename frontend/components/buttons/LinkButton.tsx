@@ -20,12 +20,13 @@ export const LinkButton = ({
   type = "button",
 }: LinkButtonProps) => {
   const baseClasses =
-    "inline-flex items-center justify-center font-medium transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-1 rounded-lg text-sm px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed";
+    "th-pressable inline-flex items-center justify-center font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E8481C] focus-visible:ring-offset-1 rounded-xl text-sm px-4 py-2 disabled:opacity-50 disabled:cursor-not-allowed";
 
   const variantClasses = {
-    default: "bg-slate-900 text-white hover:bg-slate-800 shadow-sm hover:shadow",
-    outline: "border border-slate-300 text-slate-700 hover:bg-slate-100 hover:text-slate-900",
-    ghost: "text-slate-700 hover:bg-slate-100 hover:text-slate-900",
+    default: "bg-[#111318] text-white hover:bg-[#232730] shadow-xs",
+    outline:
+      "border border-[#E4E1D8] bg-white text-[#111318] hover:bg-[#F1EFEA] hover:border-[#CCC7BA]",
+    ghost: "text-[#5C6270] hover:bg-[#F1EFEA] hover:text-[#111318]",
   }[variant];
 
   return (

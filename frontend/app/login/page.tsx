@@ -66,20 +66,20 @@ function LoginForm() {
   return (
     <div className="flex pt-4 flex-col md:flex-row items-center justify-center gap-12">
       <div className="flex-1 max-w-md">
-        <h1 className="font-extrabold text-3xl md:text-4xl text-slate-900 tracking-tight pb-6 leading-tight">
-          Join millions worldwide who automate their work using TriggerHub
+        <h1 className="font-display font-extrabold text-3xl md:text-4xl text-[#111318] tracking-[-0.025em] pb-6 leading-tight">
+          Automate your daily operations without missing a beat
         </h1>
-        <div className="space-y-4 text-slate-700">
-          <CheckFeature label={"Create and manage your own triggers"} />
-          <CheckFeature label={"Free forever for core features"} />
-          <CheckFeature label={"14-days trial of premium features and apps"} />
+        <div className="space-y-4 text-[#5C6270]">
+          <CheckFeature label={"Connect your tools and automate repetitive work"} />
+          <CheckFeature label={"Free forever for core workflows"} />
+          <CheckFeature label={"Built so every step runs reliably in order"} />
         </div>
       </div>
 
-      <div className="flex-1 w-full max-w-md bg-white p-8 rounded-2xl shadow-xl border border-slate-200">
+      <div className="flex-1 w-full max-w-md bg-white p-8 rounded-2xl shadow-[0_8px_30px_rgba(17,19,24,0.06)] border border-[#E4E1D8]">
         <div className="mb-6">
-          <h2 className="text-2xl font-bold text-slate-900">Sign in to your account</h2>
-          <p className="text-sm text-slate-500 mt-1">
+          <h2 className="font-display text-2xl font-bold text-[#111318]">Sign in to your account</h2>
+          <p className="text-sm text-[#5C6270] mt-1">
             Build and monitor your automated workflows in real-time.
           </p>
         </div>
@@ -127,18 +127,18 @@ function LoginForm() {
               type="submit"
               size="big"
               isLoading={isSubmitting}
-              className="w-full gap-2 shadow-orange-500/20"
+              className="w-full"
             >
-              <LogIn className="w-5 h-5" />
+              <LogIn className="w-4 h-4" />
               <span>Sign in</span>
             </PrimaryButton>
           </div>
 
-          <div className="pt-2 text-center text-sm text-slate-600">
+          <div className="pt-2 text-center text-sm text-[#5C6270]">
             Don&apos;t have an account?{" "}
             <Link
               href="/signup"
-              className="font-semibold text-orange-600 hover:text-orange-700 hover:underline"
+              className="font-semibold text-[#E8481C] hover:text-[#D03B12] hover:underline"
             >
               Sign up for free
             </Link>
@@ -151,10 +151,10 @@ function LoginForm() {
 
 export default function LoginPage() {
   return (
-    <div className="min-h-screen bg-slate-50">
+    <div className="min-h-screen bg-[#F8F7F4]">
       <Appbar />
       <main className="max-w-5xl mx-auto px-4 pt-28 pb-16">
-        <Suspense fallback={<div className="text-center py-20 text-slate-500">Loading sign in...</div>}>
+        <Suspense fallback={<div className="text-center py-20 text-[#5C6270]">Loading sign in...</div>}>
           <LoginForm />
         </Suspense>
       </main>

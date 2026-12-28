@@ -22,12 +22,12 @@ export const EmptyState = ({
   children,
 }: EmptyStateProps) => {
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-white/50 p-12 text-center">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-600 ring-8 ring-orange-50/50 mb-4">
-        <Icon className="h-7 w-7" aria-hidden="true" />
+    <div className="flex flex-col items-center justify-center rounded-2xl border border-dashed border-[#CCC7BA] bg-white p-12 text-center">
+      <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#F1EFEA] border border-[#E4E1D8] text-[#E8481C] mb-4">
+        <Icon className="h-6 w-6" aria-hidden="true" />
       </div>
-      <h3 className="text-lg font-semibold text-slate-900">{title}</h3>
-      <p className="mt-1.5 max-w-sm text-sm text-slate-500">{description}</p>
+      <h3 className="font-display text-lg font-bold text-[#111318]">{title}</h3>
+      <p className="mt-1.5 max-w-sm text-sm text-[#5C6270]">{description}</p>
       {actionLabel && onAction && (
         <div className="mt-6">
           <PrimaryButton onClick={onAction}>{actionLabel}</PrimaryButton>

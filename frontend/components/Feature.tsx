@@ -1,16 +1,17 @@
-export const Feature = ({ title, subtitle}:{title:string,subtitle:string})=>{
-    return <div>
-        <div className="flex flex-col justify-center pl-2">
-            <div className="flex">
-                <Check/>
-                <div className="font-bold text-sm">{title}</div>
-                <div className="pl-1 text-sm">{subtitle}</div>
-            </div>
-        </div>
+import { Check } from "lucide-react";
+
+export const Feature = ({
+  title,
+  subtitle,
+}: {
+  title: string;
+  subtitle: string;
+}) => {
+  return (
+    <div className="inline-flex items-center gap-2 text-sm">
+      <Check className="h-4 w-4 shrink-0 text-[#0E9F6E]" />
+      <span className="font-semibold text-[#111318]">{title}</span>
+      <span className="text-[#5C6270]">{subtitle}</span>
     </div>
-}
-function Check () {
-    return <svg xmlns="http://www.w3.org/2000/svg" fill="" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="size-5">
-    <path strokeLinecap="round" strokeLinejoin="round" d="m4.5 12.75 6 6 9-13.5" />
-    </svg>
-}
+  );
+};

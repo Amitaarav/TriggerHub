@@ -41,9 +41,13 @@ export const Input = ({
       <div className="flex justify-between items-center pb-1.5 pt-2">
         <label
           htmlFor={inputId}
-          className="text-sm font-medium text-slate-700 select-none flex items-center gap-1"
+          className="text-sm font-medium text-[#111318] select-none flex items-center gap-1"
         >
-          {required && <span className="text-orange-600 font-bold" aria-hidden="true">*</span>}
+          {required && (
+            <span className="text-[#E8481C] font-bold" aria-hidden="true">
+              *
+            </span>
+          )}
           <span>{label}</span>
         </label>
       </div>
@@ -60,10 +64,10 @@ export const Input = ({
           aria-invalid={!!error}
           aria-describedby={error ? errorId : helperText ? helperId : undefined}
           required={required}
-          className={`w-full rounded-lg border px-3.5 py-2.5 text-sm text-slate-900 transition-colors placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-offset-1 disabled:bg-slate-100 disabled:text-slate-400 disabled:cursor-not-allowed ${
+          className={`w-full rounded-xl border bg-white px-3.5 py-2.5 text-sm text-[#111318] transition-colors duration-150 placeholder:text-[#5C6270]/60 focus:outline-none focus:ring-2 disabled:bg-[#F1EFEA] disabled:text-[#5C6270] disabled:cursor-not-allowed ${
             error
               ? "border-red-500 focus:border-red-500 focus:ring-red-500/20"
-              : "border-slate-300 hover:border-slate-400 focus:border-orange-500 focus:ring-orange-500/20"
+              : "border-[#E4E1D8] hover:border-[#CCC7BA] focus:border-[#E8481C] focus:ring-[#E8481C]/15"
           }`}
         />
       </div>
@@ -73,7 +77,7 @@ export const Input = ({
           {error}
         </p>
       ) : helperText ? (
-        <p id={helperId} className="mt-1.5 text-xs text-slate-500">
+        <p id={helperId} className="mt-1.5 text-xs text-[#5C6270]">
           {helperText}
         </p>
       ) : null}

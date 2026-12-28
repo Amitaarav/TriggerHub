@@ -245,10 +245,10 @@ function WorkflowCanvasContent() {
         source: prevNodeId,
         target: act.id,
         animated: true,
-        style: { stroke: "#f97316", strokeWidth: 2.5 },
+        style: { stroke: "#E8481C", strokeWidth: 2 },
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: "#f97316",
+          color: "#E8481C",
         },
       });
       prevNodeId = act.id;
@@ -259,7 +259,7 @@ function WorkflowCanvasContent() {
       id: `edge-${prevNodeId}-add`,
       source: prevNodeId,
       target: "node-add-step",
-      style: { stroke: "#cbd5e1", strokeWidth: 2, strokeDasharray: "5,5" },
+      style: { stroke: "#CCC7BA", strokeWidth: 2, strokeDasharray: "5,5" },
     });
 
     return flowEdges;
@@ -362,13 +362,13 @@ function WorkflowCanvasContent() {
 
   if (!mounted) {
     return (
-      <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-100">
+      <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#F4F3EF]">
         <Appbar />
         <div className="mt-16 flex-1 flex items-center justify-center">
           <div className="flex flex-col items-center gap-3">
-            <Loader2 className="w-8 h-8 animate-spin text-orange-600" />
-            <p className="text-sm font-semibold text-slate-600">
-              Loading Workflow Builder...
+            <Loader2 className="w-7 h-7 animate-spin text-[#E8481C]" />
+            <p className="text-sm font-semibold text-[#5C6270]">
+              Loading Workflow Canvas...
             </p>
           </div>
         </div>
@@ -377,29 +377,36 @@ function WorkflowCanvasContent() {
   }
 
   return (
-    <div className="flex flex-col h-screen w-screen overflow-hidden bg-slate-100">
+    <div className="flex flex-col h-screen w-screen overflow-hidden bg-[#F4F3EF]">
       <Appbar />
 
       {/* Editor Sub-Header / Control Bar */}
-      <div className="mt-16 flex items-center justify-between border-b border-slate-200 bg-white px-6 py-3 shadow-xs z-10">
+      <div className="mt-16 flex items-center justify-between border-b border-[#E4E1D8] bg-white px-6 py-3 z-10">
         <div className="flex items-center gap-3">
           <button
             type="button"
             onClick={() => router.push("/dashboard")}
-            className="flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50 transition-colors"
+            className="th-pressable flex items-center gap-1.5 rounded-lg border border-[#E4E1D8] bg-[#F8F7F4] px-3 py-1.5 text-xs font-semibold text-[#111318] hover:bg-[#F1EFEA]"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Dashboard</span>
           </button>
 
-          <div className="h-4 w-px bg-slate-200" />
+          <div className="h-4 w-px bg-[#E4E1D8]" />
 
           <div>
-            <h1 className="text-base font-bold text-slate-900 leading-tight">
-              Untitled Automation
-            </h1>
-            <p className="text-xs text-slate-500">
-              {selectedTrigger?.id ? "Draft workflow" : "Configure trigger to start"}
+            <div className="flex items-center gap-2">
+              <h1 className="font-display text-base font-bold text-[#111318] leading-tight">
+                Untitled Automation
+              </h1>
+              <span className="font-mono text-[11px] font-semibold text-[#5C6270] bg-[#F1EFEA] px-2 py-0.5 rounded tabular-nums">
+                {actions.length + 1} {actions.length === 0 ? "step" : "steps"}
+              </span>
+            </div>
+            <p className="text-xs text-[#5C6270]">
+              {selectedTrigger?.id
+                ? "Draft workflow ready to publish"
+                : "Configure trigger to start"}
             </p>
           </div>
         </div>
@@ -408,7 +415,7 @@ function WorkflowCanvasContent() {
           <button
             type="button"
             onClick={handleAddNewAction}
-            className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50 transition-all shadow-2xs"
+            className="th-pressable inline-flex items-center gap-1.5 rounded-xl border border-[#E4E1D8] bg-white px-3.5 py-2 text-xs font-semibold text-[#111318] hover:bg-[#F1EFEA]"
           >
             <Plus className="w-3.5 h-3.5" />
             <span>Add Step</span>
@@ -418,9 +425,9 @@ function WorkflowCanvasContent() {
             size="small"
             isLoading={isPublishing}
             onClick={handlePublishZap}
-            className="gap-2 px-5 py-2 text-xs"
+            className="px-5 py-2 text-xs"
           >
-            <Sparkles className="w-4 h-4" />
+            <Sparkles className="w-3.5 h-3.5" />
             <span>{isPublishing ? "Publishing..." : "Publish Workflow"}</span>
           </PrimaryButton>
         </div>
@@ -439,26 +446,25 @@ function WorkflowCanvasContent() {
           minZoom={0.4}
           maxZoom={1.5}
           proOptions={{ hideAttribution: true }}
-          className="bg-slate-50/50"
+          className="bg-[#F4F3EF]"
         >
-          <Background color="#cbd5e1" gap={20} size={1.2} />
+          <Background color="#D6D3CB" gap={20} size={1.2} />
           <Controls
             position="bottom-left"
             showInteractive={false}
-            className="bg-white border border-slate-200 rounded-xl shadow-md overflow-hidden"
           />
           <MiniMap
             position="bottom-right"
-            nodeColor={(n) => (n.type === "triggerNode" ? "#ea580c" : "#1e293b")}
-            className="border border-slate-200 rounded-xl overflow-hidden shadow-md bg-white/90"
+            nodeColor={(n) => (n.type === "triggerNode" ? "#E8481C" : "#111318")}
+            className="border border-[#E4E1D8] rounded-xl overflow-hidden shadow-[0_4px_16px_rgba(17,19,24,0.06)] bg-white/95"
           />
         </ReactFlow>
 
         {/* Empty Canvas Prompt Overlay if no trigger */}
         {!selectedTrigger && (
-          <div className="absolute top-8 left-1/2 -translate-x-1/2 pointer-events-none">
-            <div className="inline-flex items-center gap-2 rounded-full bg-orange-600/90 text-white px-4 py-2 text-xs font-semibold shadow-lg backdrop-blur-sm pointer-events-auto">
-              <Sparkles className="w-3.5 h-3.5" />
+          <div className="absolute top-6 left-1/2 -translate-x-1/2 pointer-events-none">
+            <div className="inline-flex items-center gap-2 rounded-full bg-[#111318] text-white px-4 py-2 text-xs font-semibold shadow-lg pointer-events-auto">
+              <span className="h-2 w-2 rounded-full bg-[#E8481C]" />
               <span>Click the Trigger card below to begin your automation</span>
             </div>
           </div>

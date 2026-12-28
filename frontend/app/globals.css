@@ -8,63 +8,48 @@
   display: none;
 }
 .scrollbar-hide {
-  -ms-overflow-style: none;  
-  scrollbar-width: none;    
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 0 0% 3.9%;
+    --background: 40 20% 97%;
+    --foreground: 222 18% 8%;
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 3.9%;
+    --card-foreground: 222 18% 8%;
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 3.9%;
-    --primary: 0 0% 9%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 0 0% 96.1%;
-    --secondary-foreground: 0 0% 9%;
-    --muted: 0 0% 96.1%;
-    --muted-foreground: 0 0% 45.1%;
-    --accent: 0 0% 96.1%;
-    --accent-foreground: 0 0% 9%;
+    --popover-foreground: 222 18% 8%;
+    --primary: 13 82% 51%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 14% 93%;
+    --secondary-foreground: 222 18% 12%;
+    --muted: 40 14% 93%;
+    --muted-foreground: 220 10% 40%;
+    --accent: 40 14% 93%;
+    --accent-foreground: 222 18% 12%;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 89.8%;
-    --input: 0 0% 89.8%;
-    --ring: 0 0% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 0 0% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 0 0% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 0 0% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 0 0% 9%;
-    --secondary: 0 0% 14.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 0 0% 14.9%;
-    --muted-foreground: 0 0% 63.9%;
-    --accent: 0 0% 14.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 0 0% 14.9%;
-    --input: 0 0% 14.9%;
-    --ring: 0 0% 83.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --border: 40 14% 87%;
+    --input: 40 14% 87%;
+    --ring: 13 82% 51%;
+    --radius: 0.625rem;
+
+    /* TriggerHub Design & Motion Tokens */
+    --th-bg: #F8F7F4;
+    --th-surface: #FFFFFF;
+    --th-well: #F1EFEA;
+    --th-border: #E4E1D8;
+    --th-border-strong: #CCC7BA;
+    --th-ink: #111318;
+    --th-ink-muted: #5C6270;
+    --th-accent: #E8481C;
+    --th-accent-hover: #D03B12;
+    --th-success: #0E9F6E;
+
+    --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+    --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
   }
 }
 
@@ -72,12 +57,74 @@
   * {
     @apply border-border;
   }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground antialiased;
+    background-color: var(--th-bg);
+    color: var(--th-ink);
+    caret-color: var(--th-accent);
+    @apply antialiased;
+  }
+
+  ::selection {
+    background-color: rgba(232, 72, 28, 0.16);
+    color: var(--th-ink);
+  }
+
+  /* Custom subtle scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--th-bg);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: var(--th-border-strong);
+    border-radius: 9999px;
+    border: 2px solid var(--th-bg);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--th-ink-muted);
   }
 }
 
-/* React Flow styling refinements */
+/* Tactile button & interactive card motion (pointer-fine gated) */
+.th-pressable {
+  transition: transform 130ms var(--ease-out), background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.th-pressable:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .th-card-hover {
+    transition: transform 200ms var(--ease-out), border-color 180ms ease, box-shadow 200ms var(--ease-out);
+  }
+  .th-card-hover:hover {
+    transform: translateY(-1px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .th-pressable,
+  .th-card-hover {
+    transition: opacity 150ms ease, background-color 150ms ease, border-color 150ms ease !important;
+  }
+  .th-pressable:active:not(:disabled),
+  .th-card-hover:hover {
+    transform: none !important;
+  }
+}
+
+/* React Flow architectural styling */
 .react-flow__attribution {
   display: none !important;
 }
@@ -85,20 +132,41 @@
 .react-flow__handle {
   width: 10px !important;
   height: 10px !important;
-  background-color: #f97316 !important;
+  background-color: var(--th-accent) !important;
   border: 2px solid #ffffff !important;
-  transition: transform 0.15s ease;
+  transition: transform 150ms var(--ease-out);
 }
 
-.react-flow__handle:hover {
-  transform: scale(1.3);
+@media (hover: hover) and (pointer: fine) {
+  .react-flow__handle:hover {
+    transform: scale(1.25);
+  }
 }
 
 .react-flow__edge-path {
-  stroke: #cbd5e1 !important;
-  stroke-width: 2.5 !important;
+  stroke: #B8B3A6 !important;
+  stroke-width: 2 !important;
+  transition: stroke 150ms ease;
 }
 
 .react-flow__edge.selected .react-flow__edge-path {
-  stroke: #f97316 !important;
+  stroke: var(--th-accent) !important;
+  stroke-width: 2.5 !important;
+}
+
+.react-flow__controls {
+  box-shadow: 0 4px 16px rgba(17, 19, 24, 0.06) !important;
+  border: 1px solid var(--th-border) !important;
+  border-radius: 0.75rem !important;
+  overflow: hidden;
+}
+
+.react-flow__controls-button {
+  background: #ffffff !important;
+  border-bottom: 1px solid var(--th-border) !important;
+  color: var(--th-ink) !important;
+}
+
+.react-flow__controls-button:hover {
+  background: var(--th-well) !important;
 }

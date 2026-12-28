@@ -1,40 +1,49 @@
-    "use client";
-    import { FooterSection } from "@/types/footerSection";
-    import { motion } from "framer-motion";
+"use client";
 
-    export const Footer = ({ data }: { data: FooterSection[] }) => {
-    return (
-        <footer className="bg-orange-500 text-black px-6 py-10 m-4">
-        <div className="max-w-7xl mx-auto grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
-            {data.map((section, index) => (
-            <motion.div
-                key={section.title}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-            >
-                <h4 className="text-2xl font-bold mb-3 border-b border-gray-600 pb-1 text-white">
+import { FooterSection } from "@/types/footerSection";
+import { Zap } from "lucide-react";
+
+export const Footer = ({ data }: { data: FooterSection[] }) => {
+  return (
+    <footer className="border-t border-[#E4E1D8] bg-[#111318] text-white">
+      <div className="max-w-7xl mx-auto px-6 py-14">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-8">
+          {data.map((section) => (
+            <div key={section.title}>
+              <h4 className="font-display text-xs font-bold uppercase tracking-wider text-white/90 pb-3 mb-3 border-b border-white/10">
                 {section.title}
-                </h4>
-                <ul className="space-y-2 text-white">
+              </h4>
+              <ul className="space-y-2.5">
                 {section.links.map((link) => (
-                    <li key={link.name}>
+                  <li key={link.name}>
                     <a
-                        href={link.url}
-                        className="hover:text-white transition-colors duration-200"
+                      href={link.url}
+                      className="text-sm text-[#9CA3AF] hover:text-white transition-colors duration-150 focus-visible:outline-none focus-visible:text-white focus-visible:underline underline-offset-4"
                     >
-                        {link.name}
+                      {link.name}
                     </a>
-                    </li>
+                  </li>
                 ))}
-                </ul>
-            </motion.div>
-            ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
-        <div className="mt-10 text-center text-gray-900 text-sm font-sans font-thins">
-            &copy; {new Date().getFullYear()} TriggerHub Inc. All rights reserved and developed by Amit Kumar Gupta.
+        <div className="mt-12 pt-6 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2.5">
+            <div className="flex h-7 w-7 items-center justify-center rounded-lg bg-white/10">
+              <Zap className="h-3.5 w-3.5 fill-[#E8481C] text-[#E8481C]" />
+            </div>
+            <span className="font-display text-sm font-bold tracking-tight text-white">
+              TriggerHub
+            </span>
+          </div>
+
+          <p className="text-xs text-[#9CA3AF]">
+            &copy; {new Date().getFullYear()} TriggerHub Inc. Developed by Amit Kumar Gupta.
+          </p>
         </div>
-        </footer>
-    );
-    };
+      </div>
+    </footer>
+  );
+};

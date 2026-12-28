@@ -1,16 +1,10 @@
+import { CheckCircle2 } from "lucide-react";
 
-
-export const CheckFeature = ({label}:{label:string}) => {
-    return <div className="flex">
-        <div className="pr-4">
-            <CheckMark />
-        </div>
-        {label}
+export const CheckFeature = ({ label }: { label: string }) => {
+  return (
+    <div className="flex items-center gap-3 text-sm font-medium text-[#111318]">
+      <CheckCircle2 className="h-4 w-4 shrink-0 text-[#0E9F6E]" />
+      <span>{label}</span>
     </div>
-}
-
-function CheckMark(){
-    return <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="green" className="size-5">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75 11.25 15 15 9.75M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" />
-    </svg>
-}
+  );
+};

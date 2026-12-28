@@ -24,8 +24,8 @@ export const SecondaryButton = ({
       type={type}
       onClick={onClick}
       disabled={disabled}
-      className={`inline-flex items-center justify-center font-semibold rounded-full border border-slate-300 bg-white text-slate-800 hover:bg-slate-50 hover:text-slate-900 active:bg-slate-100 transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:ring-offset-2 shadow-sm hover:shadow disabled:opacity-50 disabled:cursor-not-allowed ${
-        size === "small" ? "px-6 py-2.5 text-sm" : "px-8 py-3.5 text-base"
+      className={`th-pressable inline-flex items-center justify-center font-semibold rounded-xl border border-[#E4E1D8] bg-white text-[#111318] hover:bg-[#F1EFEA] hover:border-[#CCC7BA] active:bg-[#E7E4DC] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#111318] focus-visible:ring-offset-2 focus-visible:ring-offset-[#F8F7F4] shadow-[0_1px_2px_rgba(17,19,24,0.04)] disabled:opacity-50 disabled:cursor-not-allowed ${
+        size === "small" ? "px-5 py-2.5 text-sm" : "px-7 py-3.5 text-base"
       } ${className}`}
     >
       {children}
